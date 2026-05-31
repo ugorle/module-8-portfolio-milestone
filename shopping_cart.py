@@ -13,6 +13,7 @@ class ShoppingCart:
 
     def add_item(self, item_to_purchase: ItemToPurchase) -> None:
         self.cart_items.append(item_to_purchase)
+        print("Success: Item has been added to the cart.")
 
     def remove_item(self, target_name: str) -> None:
         found = False
@@ -42,7 +43,7 @@ class ShoppingCart:
         if not found:
             print("Warning: Item not found in cart. Nothing modified.")
         else:
-            print("Success: Item has been removed from the cart.")
+            print("Success: Item has been modified in the cart.")
 
     def get_num_items_in_cart(self) -> int:
         return sum(item.item_quantity for item in self.cart_items)
@@ -61,8 +62,8 @@ class ShoppingCart:
             for item in self.cart_items:
                 item.print_item_cost()
                 
-        cart_total = int(self.get_cost_of_cart())
-        print(f"\nTotal: ${cart_total}")
+        cart_total = float(self.get_cost_of_cart())
+        print(f"\nTotal: ${cart_total:.2f}")
 
     def print_descriptions(self) -> None:
         print(f"{self.customer_name}'s Shopping Cart - {self.current_date}\n")

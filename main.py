@@ -21,6 +21,7 @@ def print_menu(cart_object: ShoppingCart) -> None:
         user_choice = input("\nChoose an option :").strip().lower()
         
         if user_choice not in ['a', 'r', 'c', 'i', 'o', 'q']:
+            print("Oops! Invalid option. Please try again")
             continue
             
         if user_choice == 'q':
@@ -56,7 +57,7 @@ def print_menu(cart_object: ShoppingCart) -> None:
             modifier_stub = ItemToPurchase(item_name=target_name, item_quantity=new_qty)
             cart_object.modify_object_stub = modifier_stub
             cart_object.modify_item(modifier_stub)
-            print("****************************************")
+            print("****************************************")                 
 
 def main() -> None:
     """Application entry point handling initialization."""
